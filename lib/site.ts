@@ -1,9 +1,9 @@
 export const site = {
   name: "Bristeg Medicals",
   legalName: "Bristeg Medicals Ltd",
-  tagline: "Supplied. Installed. Kept running.",
   location: "Accra, Ghana",
   ceo: "Stephen Ofori",
+  employees: 15,
   phones: [
     { display: "+233 59 737 3973", tel: "+233597373973" },
     { display: "+233 20 254 3874", tel: "+233202543874" },
@@ -20,35 +20,22 @@ export const nav = [
   { href: "/contact", label: "Contact" },
 ] as const;
 
-export const waLink = (text?: string) =>
-  `https://wa.me/${site.whatsapp}${text ? `?text=${encodeURIComponent(text)}` : ""}`;
-
-/** Pre-filled WhatsApp messages, so every button starts a specific conversation. */
-export const wa = {
-  quote: waLink("Hello Bristeg Medicals, I would like a quote for:\n"),
-  price: (product: string) => waLink(`Hello Bristeg Medicals, I would like a price for: ${product}.`),
-  screening: waLink("Hello Bristeg Medicals, I would like to book a screening day.\n\nOrganisation:\nLocation:\nPreferred date:\nNumber of people:"),
-  service: waLink("Hello Bristeg Medicals, I need a service visit.\n\nEquipment:\nProblem:\nLocation:"),
-  courier: waLink("Hello Bristeg Medicals, I would like to arrange a delivery.\n\nFrom:\nTo:\nWhat is being moved:"),
-  system: waLink("Hello Bristeg Medicals, I would like to talk about software or computer systems for our facility."),
-  hello: waLink("Hello Bristeg Medicals, I would like to make an enquiry."),
-};
-
 export type ServiceKey = "supply" | "installation" | "screening" | "courier" | "it";
 
 export const services: {
   key: ServiceKey;
   name: string;
   hook: string;
+  department: string;
   short: string;
   body: string;
   includes: string[];
-  cta: { label: string; href: string };
 }[] = [
   {
     key: "supply",
     name: "Sales & supply",
     hook: "Never run out mid-shift.",
+    department: "Sales and Supply Department",
     short: "Medical instruments, laboratory equipment and disposables, sourced and delivered to your facility.",
     body: "From a box of syringes to a full chemistry line, we supply the instruments and consumables a facility goes through every day, and the equipment it relies on for years.",
     includes: [
@@ -58,26 +45,26 @@ export const services: {
       "Chemistry, hematology and hormonal analyzers",
       "Any other medical equipment, on request",
     ],
-    cta: { label: "Get a quote on WhatsApp", href: wa.quote },
   },
   {
     key: "installation",
     name: "Installation & repair",
     hook: "We don't leave until it works.",
+    department: "Installation and Repair Department",
     short: "Equipment installed, calibrated and kept working, together with our technical partners.",
     body: "Our service team works with facilities to develop routine maintenance plans for all of their devices, and performs the recommended calibration procedures with efficiency and care.",
     includes: [
-      "On-site installation, including rail-mounted X-ray systems",
+      "On-site installation, including CT scanners and rail-mounted X-ray systems",
       "Routine maintenance plans for every device",
       "Recommended calibration procedures",
       "Fault finding and repair",
     ],
-    cta: { label: "Request a service visit", href: wa.service },
   },
   {
     key: "screening",
     name: "Medical screening",
     hook: "We bring the lab to your people.",
+    department: "Medical Screening Department",
     short: "A mini laboratory that comes to you, for communities, workplaces and organisations.",
     body: "We set up a mini laboratory where people already are. Our team registers each participant, collects samples and runs the tests on site.",
     includes: [
@@ -86,12 +73,12 @@ export const services: {
       "Sample collection by our screening team",
       "Results handed over on the day where the test allows",
     ],
-    cta: { label: "Book a screening day", href: wa.screening },
   },
   {
     key: "courier",
     name: "Medical courier",
     hook: "Carried by people who know what's in the box.",
+    department: "Medical Courier Service",
     short: "Supplies, specimens and paperwork moved between facilities, laboratories and suppliers.",
     body: "Healthcare does not wait for a delivery slot. Our courier service carries medical supplies and specimens between the places that need them.",
     includes: [
@@ -99,12 +86,12 @@ export const services: {
       "Movement of specimens between facilities and laboratories",
       "Handled by a team that works in healthcare every day",
     ],
-    cta: { label: "Arrange a delivery", href: wa.courier },
   },
   {
     key: "it",
     name: "IT & computer systems",
     hook: "Software built around how your ward works.",
+    department: "IT and Computer System Department",
     short: "Software development and computer systems for hospitals, clinics and laboratories.",
     body: "Modern equipment is only as useful as the systems around it. We build software and set up the computer systems that healthcare teams work on.",
     includes: [
@@ -112,12 +99,8 @@ export const services: {
       "Computer systems supply and setup",
       "Support for the systems we install",
     ],
-    cta: { label: "Talk to us about a system", href: wa.system },
   },
 ];
-
-/** Who a screening day is for. */
-export const screeningFor = ["Churches and faith groups", "Schools and colleges", "Companies and their staff", "Communities and associations"];
 
 export type ProductKey =
   | "reagents"
@@ -152,3 +135,6 @@ export const equipment: { key: ProductKey; name: string; note: string }[] = [
   { key: "electrophoresis", name: "Electrophoresis systems", note: "Tanks and power supplies." },
   { key: "glucometer", name: "Glucometers", note: "Meters and test strips for blood glucose." },
 ];
+
+export const waLink = (text?: string) =>
+  `https://wa.me/${site.whatsapp}${text ? `?text=${encodeURIComponent(text)}` : ""}`;

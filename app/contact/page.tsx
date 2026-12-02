@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { EnquiryForm } from "@/components/EnquiryForm";
 import { Button, Container, PageHero } from "@/components/ui";
-import { site, wa } from "@/lib/site";
+import { site, waLink } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Contact",
@@ -35,7 +35,7 @@ export default function ContactPage() {
             </ul>
             <div className="mt-8 flex flex-wrap gap-3">
               <Button href={`tel:${site.phones[0].tel}`}>Call now</Button>
-              <Button href={wa.hello} variant="outline">
+              <Button href={waLink("Hello Bristeg Medicals, I would like to make an enquiry.")} variant="outline">
                 WhatsApp
               </Button>
             </div>

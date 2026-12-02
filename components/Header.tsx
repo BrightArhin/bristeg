@@ -4,8 +4,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { nav, wa } from "@/lib/site";
-import { Arrow, ChatIcon } from "./ui";
+import { nav } from "@/lib/site";
+import { Arrow } from "./ui";
 
 export function Header() {
   const pathname = usePathname();
@@ -46,15 +46,13 @@ export function Header() {
         </nav>
 
         <div className="flex items-center gap-3">
-          <a
-            href={wa.quote}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="hidden items-center gap-2 rounded-full bg-ink px-5 py-3 text-sm font-semibold leading-none text-paper transition-colors hover:bg-brand-deep sm:inline-flex"
+          <Link
+            href="/contact"
+            className="group hidden items-center gap-2 rounded-full bg-ink px-5 py-3 text-sm font-semibold leading-none text-paper transition-colors hover:bg-brand-deep sm:inline-flex"
           >
-            <ChatIcon />
-            Get a quote
-          </a>
+            Request a quote
+            <Arrow className="transition-transform duration-200 group-hover:translate-x-0.5" />
+          </Link>
           <button
             type="button"
             aria-expanded={open}

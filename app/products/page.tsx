@@ -1,7 +1,10 @@
 import type { Metadata } from "next";
-import { ProductArt } from "@/components/illustrations/ProductArt";
-import { Button, ChatIcon, Container, Kicker, PageHero } from "@/components/ui";
-import { consumables, equipment, wa, type ProductKey } from "@/lib/site";
+import Image from "next/image";
+import Link from "next/link";
+import { Photo } from "@/components/Photo";
+import { productPhotos } from "@/lib/photos";
+import { Arrow, Button, Container, Kicker, PageHero, TextLink } from "@/components/ui";
+import { consumables, equipment, type ProductKey } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Products",
@@ -9,24 +12,22 @@ export const metadata: Metadata = {
     "Reagents, calibrators, control materials, test kits, specimen receptacles, disposables, analyzers and other medical equipment supplied by Bristeg Medicals.",
 };
 
-function Tile({ item }: { item: { key: ProductKey; name: string; note: string } }) {
+function Tile({ item }: { item: { key: ProductKey; name: string; note: string }; tone?: string }) {
+  const photo = productPhotos[item.key];
   return (
-    <li id={item.key} className="flex flex-col">
-      <div className="rounded-2xl bg-mist px-6 py-7">
-        <ProductArt name={item.key} className="mx-auto h-auto w-full max-w-[13rem]" />
+    <li className="flex flex-col">
+      <div className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-mist">
+        <Image
+          src={photo.src}
+          alt={photo.alt}
+          fill
+          sizes="(min-width: 1024px) 380px, (min-width: 640px) 50vw, 100vw"
+          placeholder="blur"
+          className="object-cover"
+        />
       </div>
       <h3 className="mt-4 text-xl font-semibold leading-snug tracking-[-0.02em]">{item.name}</h3>
       <p className="mt-1.5 text-[0.95rem] text-ink-soft">{item.note}</p>
-      <a
-        href={wa.price(item.name)}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="mt-auto inline-flex items-center gap-2 self-start pt-4 text-[0.95rem] font-semibold text-ink underline decoration-rose decoration-2 underline-offset-[6px] transition-colors hover:text-brand-deep"
-      >
-        <ChatIcon className="text-rose" />
-        Ask for price
-        <span className="sr-only">: {item.name}</span>
-      </a>
     </li>
   );
 }
@@ -37,9 +38,9 @@ export default function ProductsPage() {
       <PageHero
         kicker="Products"
         title="Instruments, equipment and everything they consume."
-        lead="These are the lines facilities ask us for most. Tap any item for a price on WhatsApp. If what you need is not listed, ask: sourcing it is part of the job."
+        lead="We supply all medical instruments and disposables. These are the lines facilities ask us for most. If what you need is not listed, ask: sourcing it is part of the job."
       >
-        <Button href={wa.quote}>Send us your list</Button>
+        <Button href="/contact">Ask for a price</Button>
       </PageHero>
 
       <section>
@@ -53,9 +54,9 @@ export default function ProductsPage() {
               The supplies a laboratory and ward go through daily, kept moving so testing never has to stop for stock.
             </p>
           </div>
-          <ul className="mt-12 grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
+          <ul className="mt-12 grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
             {consumables.map((item) => (
-              <Tile key={item.key} item={item} />
+              <Tile key={item.key} item={item} tone="bg-mist" />
             ))}
           </ul>
         </Container>
@@ -72,16 +73,23 @@ export default function ProductsPage() {
               Analyzers and laboratory equipment, supplied with installation, calibration and routine maintenance from our service team.
             </p>
           </div>
-          <ul className="mt-12 grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-12 grid gap-6 lg:grid-cols-[1fr_1.45fr]">
+            <Photo name="ctBore" sizes="(min-width: 1024px) 460px, 100vw" ratio="aspect-[4/5]" />
+            <Photo
+              name="ctInstalled"
+              sizes="(min-width: 1024px) 680px, 100vw"
+              className="flex flex-col"
+              ratio="aspect-[4/3] lg:aspect-auto lg:flex-1"
+            />
+          </div>
+          <ul className="mt-12 grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
             {equipment.map((item) => (
-              <Tile key={item.key} item={item} />
+              <Tile key={item.key} item={item} tone="bg-mist" />
             ))}
             <li className="flex">
-              <a
-                href={wa.quote}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex w-full flex-col justify-between rounded-2xl bg-ink p-7 text-paper transition-colors hover:bg-brand-deep"
+              <Link
+                href="/contact"
+                className="group flex w-full flex-col justify-between rounded-2xl bg-ink p-7 text-paper transition-colors hover:bg-brand-deep"
               >
                 <span>
                   <span className="block font-display text-2xl font-semibold leading-tight tracking-[-0.02em]">All other medical equipment</span>
@@ -90,15 +98,29 @@ export default function ProductsPage() {
                   </span>
                 </span>
                 <span className="mt-8 inline-flex items-center gap-2 font-semibold">
-                  <ChatIcon /> Ask us on WhatsApp
+                  Ask us <Arrow className="transition-transform duration-200 group-hover:translate-x-1" />
                 </span>
-              </a>
+              </Link>
             </li>
           </ul>
           <p className="mt-12 max-w-2xl border-t border-ink/15 pt-6 text-sm text-ink-soft">
-            The drawings on this page are illustrations, not product photographs. Ask us for brands, models, specifications and current
-            availability.
+            Ask us for brands, models, specifications and current availability.
           </p>
+        </Container>
+      </section>
+
+      <section>
+        <Container className="grid gap-x-16 gap-y-8 py-16 sm:py-20 lg:grid-cols-[1.2fr_1fr] lg:items-center">
+          <div>
+            <Kicker>Also from Bristeg</Kicker>
+            <h2 className="mt-5 text-[clamp(1.8rem,3.2vw,2.5rem)] font-semibold leading-[1.08] tracking-[-0.03em]">
+              Software development, and the service that keeps equipment working.
+            </h2>
+          </div>
+          <div className="flex flex-col gap-4 lg:items-start">
+            <TextLink href="/services#it">IT &amp; computer systems</TextLink>
+            <TextLink href="/services#installation">Installation &amp; repair</TextLink>
+          </div>
         </Container>
       </section>
     </>

@@ -3,7 +3,6 @@ import { Bricolage_Grotesque, Figtree } from "next/font/google";
 import "./globals.css";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
-import { StickyContact } from "@/components/StickyContact";
 
 const bricolage = Bricolage_Grotesque({
   variable: "--font-bricolage",
@@ -36,7 +35,7 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={`${bricolage.variable} ${figtree.variable} h-full antialiased`}>
-      <body className="flex min-h-full flex-col pb-[4.25rem] md:pb-0">
+      <body className="flex min-h-full flex-col">
         <a
           href="#main"
           className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-full focus:bg-ink focus:px-4 focus:py-2 focus:text-paper"
@@ -48,7 +47,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           {children}
         </main>
         <Footer />
-        <StickyContact />
       </body>
     </html>
   );
